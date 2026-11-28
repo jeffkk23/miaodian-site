@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="喵点科技是一家 AI 实验室：自己搭系统，也投资并孵化把 AI 带进具体行业的公司。Portfolio：Lucky SHORT、未知探索、Emotional Byte AI、问素。">
+<meta name="theme-color" content="#0A0B0C">
+<link rel="canonical" href="https://miaodot.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="喵点科技 Miaodian Tech · AI 实验室与 Portfolio">
+<meta property="og:description" content="喵点科技是一家 AI 实验室：自己搭系统，也投资并孵化把 AI 带进具体行业的公司。Portfolio：Lucky SHORT、未知探索、Emotional Byte AI、问素。">
+<meta property="og:image" content="https://miaodot.com/assets/ls-yt-1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  html{color-scheme:light dark}
+  body{margin:0}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<title>喵点科技 Miaodian Tech · AI 实验室与 Portfolio</title>
+
+<style>
+/* ============================================================
+   喵点科技 MIAODIAN TECH  v2（2026-11-28 重做）
+   参考：红杉（公司墙 + 点开看详情）、苹果（字少、图真、留白）
+   颜色 / 字号 / 间距全部走 :root 变量；深色模式跟随系统
+   ============================================================ */
+:root{
+  --bg:#F5F5F2;
+  --surface:#FFFFFF;
+  --surface-2:#EDEDE8;
+  --ink:#141414;
+  --mute:#5B5E61;
+  --mute-2:#8A8D90;
+  --line:rgba(20,20,20,.10);
+  --line-2:rgba(20,20,20,.06);
+  --accent:#E4572E;
+  --accent-ink:#FFFFFF;
+  --accent-soft:rgba(228,87,46,.10);
+  --shadow:0 1px 2px rgba(20,20,20,.04),0 8px 28px rgba(20,20,20,.06);
+
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+
+  --max:1240px;
+  --gutter:clamp(20px,4vw,48px);
+  --sec:clamp(80px,10vw,136px);
+  --r:14px;          /* 卡片 / 图片统一圆角 */
+  --r-pill:999px;    /* 按钮 / 标签统一胶囊 */
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0F1011;
+    --surface:#17181A;
+    --surface-2:#1E2022;
+    --ink:#EDEDEA;
+    --mute:#A3A6A9;
+    --mute-2:#73777B;
+    --line:rgba(237,237,234,.12);
+    --line-2:rgba(237,237,234,.06);
+    --accent:#FF6B3D;
+    --accent-ink:#1A0B05;
+    --accent-soft:rgba(255,107,61,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gutter)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- 导航 ---------- */
+.nav{position:sticky;top:0;z-index:40;height:66px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--line-2)}
+.nav-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap}
+.mark-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+.mark small{font-weight:500;font-size:12.5px;color:var(--mute-2);letter-spacing:.02em}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:14.5px;color:var(--mute)}
+.nav-links a{transition:color .2s ease}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border-radius:var(--r-pill);font-weight:600;transition:transform .15s ease,background .2s ease,border-color .2s ease,color .2s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);padding:12px 22px;font-size:15px}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{border:1px solid var(--line);padding:11px 21px;font-size:15px}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{padding:8px 16px;font-size:14px}
+@media (max-width:820px){.nav-links a:not(.btn){display:none}}
+
+/* ---------- Hero ---------- */
+.hero{padding-block:clamp(48px,7vw,88px) clamp(56px,7vw,96px)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.4rem);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{margin-top:22px;max-width:30em;color:var(--mute);font-size:clamp(16px,1.35vw,18px)}
+.hero-ctas{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+
+/* 右侧：Portfolio 实拍拼图（全部来自各公司真实产品 / 账号截图） */
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(54px,6.2vw,82px);gap:10px}
+.tile{position:relative;overflow:hidden;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--line-2);cursor:pointer;padding:0}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.tile:hover img{transform:scale(1.04)}
+.m1{grid-column:1/3;grid-row:1/5}
+.m2{grid-column:3/7;grid-row:1/3}
+.m3{grid-column:3/5;grid-row:3/5}
+.m4{grid-column:5/7;grid-row:3/5}
+.m5{grid-column:1/4;grid-row:5/7}
+.m6{grid-column:4/7;grid-row:5/7}
+.m3 img,.m4 img{object-position:top}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .mosaic{grid-auto-rows:clamp(48px,12vw,80px)}
+}
+
+/* ---------- 数字条 ---------- */
+.proof{border-block:1px solid var(--line)}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.proof-item{padding:clamp(26px,3vw,40px) clamp(12px,2vw,28px);border-left:1px solid var(--line-2)}
+.proof-item:first-child{border-left:0;padding-left:0}
+.proof-item b{display:block;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+.proof-item b small{font-size:.5em;font-weight:600;margin-left:2px;color:var(--mute)}
+.proof-item span{display:block;margin-top:10px;font-size:14px;color:var(--mute);max-width:18em}
+.proof-item i{font-style:normal;color:var(--ink);font-weight:600}
+@media (max-width:820px){
+  .proof-grid{grid-template-columns:1fr 1fr}
+  .proof-item{border-left:0;padding-left:0;border-top:1px solid var(--line-2)}
+  .proof-item:nth-child(-n+2){border-top:0}
+}
+
+/* ---------- 通用区块 ---------- */
+section{scroll-margin-top:80px}
+.sec{padding-block:var(--sec)}
+.sec-h{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.18;font-weight:800;letter-spacing:-.025em;max-width:18em}
+.sec-lead{margin-top:20px;max-width:40em;color:var(--mute);font-size:clamp(15.5px,1.25vw,17px)}
+
+/* ---------- 探索：四个方向（2×2 不对称） ---------- */
+.dirs{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.dir{grid-column:span 6;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.dir.w7{grid-column:span 7}.dir.w5{grid-column:span 5}
+.dir-img{aspect-ratio:16/9;background:var(--surface-2);overflow:hidden;border-bottom:1px solid var(--line-2)}
+.dir-img img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.dir-img.contain{display:grid;place-items:center;padding:18px;background:#F4F4F1}
+.dir-img.contain img{width:auto;height:100%;object-fit:contain;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.dir-body{padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:12px;flex:1}
+.dir h3{font-size:clamp(1.2rem,1.8vw,1.45rem)}
+.dir p{color:var(--mute);font-size:15px;max-width:34em}
+.dir-tags{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:5px 12px;border-radius:var(--r-pill);border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.chip:hover{border-color:var(--accent);background:var(--accent-soft)}
+@media (max-width:900px){.dir,.dir.w7,.dir.w5{grid-column:span 12}}
+
+/* 实验室：深色块（同主题内的色块，不翻转主题） */
+.lab{margin-top:16px;border-radius:var(--r);background:var(--surface-2);color:var(--ink);border:1px solid var(--line-2);padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px)}
+.lab h3{font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.3}
+.lab > div > p{margin-top:12px;opacity:.72;font-size:15px;max-width:26em}
+.lab-list{display:grid;grid-template-columns:1fr 1fr;gap:22px 32px;list-style:none;margin:0;padding:0}
+.lab-list b{display:block;font-size:15.5px}
+.lab-list span{display:block;margin-top:4px;font-size:14px;opacity:.68}
+@media (max-width:860px){.lab{grid-template-columns:1fr}.lab-list{grid-template-columns:1fr}}
+
+/* ---------- Portfolio 墙 ---------- */
+.pf-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{border:1px solid var(--line);background:transparent;border-radius:var(--r-pill);padding:7px 15px;font-size:14px;cursor:pointer;color:var(--mute);transition:all .2s ease}
+.filters button:hover{color:var(--ink);border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters sup{font-size:11px;margin-left:3px;opacity:.7}
+.wall{margin-top:clamp(32px,4vw,48px);display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.co{all:unset;box-sizing:border-box;display:flex;flex-direction:column;cursor:pointer;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .25s ease}
+.co:hover{transform:translateY(-3px);border-color:var(--line)}
+.co:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.co[hidden]{display:none}
+.co-cover{aspect-ratio:16/10;overflow:hidden;background:var(--surface-2);position:relative}
+.co-cover img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.co:hover .co-cover img{transform:scale(1.035)}
+.co-cover.type{display:grid;place-items:center;font-size:clamp(2.2rem,4vw,3rem);font-weight:800;letter-spacing:-.04em;color:var(--accent);background:var(--accent-soft)}
+.co-cover.type.alt{color:var(--ink);background:var(--surface-2)}
+.co-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.co-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px}
+.co-logo{height:26px;width:auto;border-radius:4px}
+.co-name{font-size:18px;font-weight:700}
+.co-kind{flex:none;font-size:12px;padding:3px 10px;border-radius:var(--r-pill);background:var(--surface-2);color:var(--mute)}
+.co-kind.inv{background:var(--accent-soft);color:var(--accent)}
+.co-one{font-size:15px;color:var(--ink)}
+.co-meta{margin-top:auto;padding-top:10px;font-size:13px;color:var(--mute-2)}
+@media (max-width:1000px){.wall{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.wall{grid-template-columns:1fr}}
+
+/* 详情弹层 */
+dialog.sheet{width:min(980px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog.sheet::backdrop{background:rgba(10,10,10,.55);backdrop-filter:blur(4px)}
+.sheet-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(20px,3vw,36px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
+.sheet-bar strong{font-size:16px}
+.x{border:1px solid var(--line);background:transparent;border-radius:var(--r-pill);padding:6px 14px;font-size:14px;cursor:pointer}
+.x:hover{border-color:var(--ink)}
+.sheet-in{padding:clamp(22px,3vw,40px) clamp(20px,3vw,36px) clamp(32px,4vw,48px)}
+.d-logo{height:44px;width:auto;margin-bottom:18px}
+.d-title{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em}
+.d-lead{margin-top:12px;font-size:16.5px;color:var(--mute);max-width:44em}
+.d-facts{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute)}
+.d-facts b{color:var(--ink);font-weight:600}
+.d-stats{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.d-stats div{background:var(--surface);padding:18px 16px}
+.d-stats b{display:block;font-size:1.6rem;line-height:1.1;letter-spacing:-.02em}
+.d-stats span{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.d-h{margin-top:36px;font-size:17px}
+.d-points{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.d-points li{font-size:15px;color:var(--mute);padding-left:16px;position:relative}
+.d-points li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.d-points b{color:var(--ink);font-weight:600}
+.gal{margin-top:16px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.gal figure{margin:0}
+.gal img{width:100%;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2)}
+.gal figcaption{margin-top:6px;font-size:12.5px;color:var(--mute-2);line-height:1.45}
+.g2{grid-column:span 2}.g3{grid-column:span 3}.g4{grid-column:span 4}.g6{grid-column:span 6}
+.g1{grid-column:span 1}
+.logos{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.logos img{height:38px;width:auto;padding:8px 14px;background:#fff;border-radius:10px;border:1px solid var(--line-2)}
+.press{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.press a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 18px;border-radius:12px;background:var(--surface);border:1px solid var(--line-2);transition:border-color .2s ease}
+.press a:hover{border-color:var(--accent)}
+.press span{font-size:15px}
+.press small{flex:none;font-size:12.5px;color:var(--mute-2)}
+.d-note{margin-top:14px;font-size:13px;color:var(--mute-2)}
+@media (max-width:760px){
+  .d-stats{grid-template-columns:1fr 1fr}
+  .d-points{grid-template-columns:1fr}
+  .g1,.g2,.g3,.g4{grid-column:span 3}
+}
+.co template{display:none}
+
+/* ---------- 动态 ---------- */
+.press-grid{margin-top:clamp(36px,4vw,52px);display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:16px}
+.pc{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.6vw,32px);border-radius:var(--r);background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .25s ease}
+.pc:hover{transform:translateY(-3px);border-color:var(--accent)}
+.pc.big{grid-row:span 2;justify-content:space-between}
+.pc.big .pc-img{border-radius:10px;overflow:hidden;aspect-ratio:16/9;margin-bottom:6px}
+.pc.big .pc-img img{width:100%;height:100%;object-fit:cover}
+.pc-src{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute-2)}
+.pc-src b{color:var(--accent);font-weight:600}
+.pc h3{font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.45;font-weight:700}
+.pc.big h3{font-size:clamp(1.25rem,2.1vw,1.65rem)}
+.pc p{font-size:14.5px;color:var(--mute)}
+.pc-go{font-size:14px;font-weight:600}
+@media (max-width:860px){.press-grid{grid-template-columns:1fr}.pc.big{grid-row:auto}}
+
+.tl{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:180px 1fr;gap:clamp(20px,4vw,56px)}
+.tl h3{font-size:18px}
+.tl h3 + p{margin-top:8px;font-size:14px;color:var(--mute)}
+.tl-year{display:grid;grid-template-columns:72px 1fr;gap:0 20px}
+.tl-year + .tl-year{margin-top:28px}
+.tl-y{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--mute-2)}
+.tl-list{list-style:none;margin:0;padding:0;border-left:1px solid var(--line);}
+.tl-list li{position:relative;padding:4px 0 18px 22px}
+.tl-list li::before{content:"";position:absolute;left:-4px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1.5px solid var(--mute-2)}
+.tl-list time{display:inline-block;min-width:3.2em;font-size:13px;color:var(--mute-2)}
+.tl-co{display:inline-block;margin-right:8px;font-size:13px;font-weight:600;color:var(--accent)}
+.tl-list a{border-bottom:1px solid var(--line);transition:border-color .2s ease}
+.tl-list a:hover{border-color:var(--accent)}
+.tl-list a::after{content:" ↗";font-size:12px;color:var(--mute-2)}
+@media (max-width:760px){.tl{grid-template-columns:1fr}.tl-year{grid-template-columns:1fr}}
+
+/* ---------- 关于 ---------- */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:start}
+.about-bio p{color:var(--mute);font-size:16px;max-width:34em}
+.about-bio p + p{margin-top:16px}
+.about-name{margin-top:36px;font-size:22px;font-weight:700}
+.about-name span{display:block;margin-top:4px;font-size:14px;font-weight:500;color:var(--mute-2)}
+.cv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cv li{display:grid;grid-template-columns:7.5em 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-2);font-size:15px}
+.cv em{font-style:normal;color:var(--mute-2);font-size:14px}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+
+/* ---------- 联系 / 页脚 ---------- */
+.contact{background:var(--surface);border-top:1px solid var(--line)}
+.contact-in{padding-block:var(--sec);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.contact h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.15;letter-spacing:-.03em}
+.contact p{margin-top:16px;color:var(--mute);max-width:30em}
+.mailto{justify-self:end;font-size:clamp(17px,2vw,22px);font-weight:600;border-bottom:2px solid var(--accent);padding-bottom:6px;transition:color .2s ease}
+.mailto:hover{color:var(--accent)}
+.foot{border-top:1px solid var(--line-2);padding-block:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px;color:var(--mute-2)}
+@media (max-width:760px){.contact-in{grid-template-columns:1fr}.mailto{justify-self:start}}
+
+/* ---------- 入场动画（默认可见，JS 才接管） ---------- */
+.js-anim .reveal{opacity:0;transform:translateY(16px)}
+.js-anim .reveal.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){
+  .js-anim .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .tile img,.co,.co-cover img,.pc{transition:none!important}
+}
+</style>
+</head>
+<body>
+<!--BODY-->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="#top" aria-label="喵点科技 首页"><span class="mark-dot" aria-hidden="true"></span>喵点科技 <small>Miaodian Tech</small></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#explore">探索</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#news">动态</a>
+      <a href="#about">关于</a>
+      <a class="btn btn-ghost btn-sm" href="#contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <h1>在一线，<br>把 AI 做成<em>产业</em></h1>
+        <p class="hero-sub">喵点科技是一家 AI 实验室。我们自己搭系统，也投资并孵化把 AI 带进具体行业的公司。</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#portfolio">查看 Portfolio</a>
+          <a class="btn btn-ghost" href="#contact">联系我们</a>
+        </div>
+      </div>
+      <!-- 拼图里每张图都是 Portfolio 公司的真实产品 / 账号截图，点击打开对应公司 -->
+      <div class="mosaic reveal" style="--d:120ms" aria-label="Portfolio 产品实拍">
+        <button class="tile m1" data-open="luckyshort" aria-label="Lucky SHORT：TikTok 竖屏剧"><img src="assets/ls-poster-1.webp" width="320" height="426" alt="Lucky SHORT TikTok 竖屏剧海报"></button>
+        <button class="tile m2" data-open="luckyshort" aria-label="Lucky SHORT：产线角色资产库"><img src="assets/ls-backend-cast.webp" width="1400" height="817" alt="Lucky SHORT 产线后台角色资产库" style="object-position:top"></button>
+        <button class="tile m3" data-open="luckyshort" aria-label="Lucky SHORT：TikTok 竖屏剧"><img src="assets/ls-poster-2.webp" width="320" height="426" alt="Lucky SHORT TikTok 竖屏剧海报"></button>
+        <button class="tile m4" data-open="luckyshort" aria-label="Lucky SHORT：TikTok 竖屏剧"><img src="assets/ls-poster-3.webp" width="320" height="426" alt="Lucky SHORT TikTok 竖屏剧海报"></button>
+        <button class="tile m5" data-open="emotional" aria-label="Emotional Byte AI：Lumina"><img src="assets/lumina-feed.webp" width="1400" height="875" alt="Lumina 角色内容流"></button>
+        <button class="tile m6" data-open="luckyshort" aria-label="Lucky SHORT：YouTube 长片"><img src="assets/ls-yt-1.webp" width="868" height="490" alt="Lucky SHORT YouTube 长片封面"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 数字条：每个数字都标明出自哪家公司 ============ -->
+  <section class="proof" aria-label="Portfolio 关键数字">
+    <div class="wrap proof-grid">
+      <div class="proof-item reveal"><b class="num">30<small>亿+</small></b><span><i>Lucky SHORT</i> 短剧全球累计播放</span></div>
+      <div class="proof-item reveal" style="--d:60ms"><b class="num">1,200<small>+</small></b><span><i>Lucky SHORT</i> AI 产线自制剧集</span></div>
+      <div class="proof-item reveal" style="--d:120ms"><b class="num">3<small>地</small></b><span><i>未知探索</i> AI 命题已用于北京、天津、河南高考场景</span></div>
+      <div class="proof-item reveal" style="--d:180ms"><b class="num">150<small>国</small></b><span><i>Emotional Byte AI</i> 用户覆盖近 150 个国家</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 我们怎么探索 AI ============ -->
+  <section id="explore" class="sec wrap">
+    <h2 class="sec-h reveal">先在实验室跑通，<br>再带进具体行业</h2>
+    <p class="sec-lead reveal">喵点科技的工作分两半。一半在实验室：本地算力、智能体流水线、可溯源检索与评测，能力先在自己手上跑通。另一半对外：把跑通的能力带进内容、教育、健康等行业，和创始团队一起把公司做出来。</p>
+
+    <div class="dirs">
+      <article class="dir w7 reveal">
+        <div class="dir-img"><img src="assets/ls-backend-cast.webp" width="1400" height="817" alt="Lucky SHORT 产线后台：角色资产库" loading="lazy" decoding="async"></div>
+        <div class="dir-body">
+          <h3>内容生产工业化</h3>
+          <p>剧本、分镜、成片、发行做成一条可质检的流水线。一部短剧从 30 人做 30 天，压到 1 个人做 1 天。</p>
+          <div class="dir-tags"><button class="chip" data-open="luckyshort">Lucky SHORT</button></div>
+        </div>
+      </article>
+      <article class="dir w5 reveal" style="--d:80ms">
+        <div class="dir-img"><img src="assets/wz-ui-graph.webp" width="789" height="427" alt="未知探索 命题知识图谱" loading="lazy" decoding="async"></div>
+        <div class="dir-body">
+          <h3>可信的垂直 AI</h3>
+          <p>命题、问诊这类场景，每个结论都要能回溯到出处。我们用知识库检索、技能编排和专家评测守住这条线。</p>
+          <div class="dir-tags"><button class="chip" data-open="explorex">未知探索</button><button class="chip" data-open="wensu">问素</button></div>
+        </div>
+      </article>
+      <article class="dir w5 reveal">
+        <div class="dir-img contain"><img src="assets/wz-cert-huawei.webp" width="900" height="579" alt="华为认证解决方案开发伙伴证书" loading="lazy" decoding="async"></div>
+        <div class="dir-body">
+          <h3>国产化 AI 基础设施</h3>
+          <p>昇腾、鲲鹏算力加国产大模型，为考试院和高校做数据不出域的私有化部署，以及全校统一的大模型入口。</p>
+          <div class="dir-tags"><button class="chip" data-open="explorex">未知探索</button></div>
+        </div>
+      </article>
+      <article class="dir w7 reveal" style="--d:80ms">
+        <div class="dir-img"><img src="assets/lumina-chat.webp" width="1400" height="875" alt="Lumina 角色对话界面" loading="lazy" decoding="async"></div>
+        <div class="dir-body">
+          <h3>角色与多模态内容</h3>
+          <p>把角色当作内容的基本单位。对话、语音、图像、视频都围绕角色生成，并沉淀成可以持续经营的 IP。</p>
+          <div class="dir-tags"><button class="chip" data-open="emotional">Emotional Byte AI</button></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="lab reveal">
+      <div>
+        <h3>实验室里每天在做的事</h3>
+        <p>这些能力先服务自己的产品，再输出给 Portfolio 公司。</p>
+      </div>
+      <ul class="lab-list">
+        <li><b>本地大模型</b><span>单机 512GB 统一内存，开源大模型本地推理、对比与评测</span></li>
+        <li><b>智能体协作开发</b><span>多个编码智能体并行开发，代码、文档、质检走同一套流程</span></li>
+        <li><b>内容生产自动化</b><span>字幕对齐、配乐、转场、成片质检全部脚本化</span></li>
+        <li><b>检索与评测</b><span>可溯源检索、固定案例回归、专家逐条批注的评测闭环</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PORTFOLIO 墙 ============ -->
+  <section id="portfolio" class="sec wrap" style="padding-top:0">
+    <div class="pf-head">
+      <div>
+        <h2 class="sec-h reveal">Portfolio</h2>
+        <p class="sec-lead reveal">我们投资并深度参与的公司，以及实验室孵化的项目。点开查看业务、产品截图和公开报道。</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="筛选">
+        <button type="button" data-f="all" aria-pressed="true">全部<sup>6</sup></button>
+        <button type="button" data-f="inv" aria-pressed="false">投资<sup>3</sup></button>
+        <button type="button" data-f="inc" aria-pressed="false">孵化<sup>1</sup></button>
+        <button type="button" data-f="lab" aria-pressed="false">实验室<sup>2</sup></button>
+      </div>
+    </div>
+
+    <div class="wall">
+
+      <!-- ===== Lucky SHORT ===== -->
+      <article tabindex="0" role="button" class="co reveal" data-id="luckyshort" data-kind="inv">
+        <div class="co-cover"><img src="assets/ls-yt-2.webp" width="868" height="490" alt="" loading="lazy" decoding="async"></div>
+        <div class="co-body">
+          <div class="co-top"><img class="co-logo" src="assets/ls-logo.webp" width="600" height="254" alt="Lucky SHORT"><span class="co-kind inv">投资</span></div>
+          <p class="co-one">AI 动漫短剧出海：自研产线、自有片库、自营海外账号</p>
+          <p class="co-meta">内容 · 深圳 / 南昌</p>
+        </div>
+        <template>
+          <img class="d-logo" src="assets/ls-logo.webp" width="600" height="254" alt="Lucky SHORT">
+          <h2 class="d-title">Lucky SHORT</h2>
+          <p class="d-lead">面向全球市场的 AI 动漫短剧公司。剧本、成片、剪辑三条线全部自研，片库自有，发行走自营的 TikTok 与 YouTube 账号矩阵，内容、用户和数据都留在自己手里。</p>
+          <div class="d-facts"><span>方向 <b>AI 内容 / 短剧出海</b></span><span>基地 <b>深圳、南昌</b></span><span>喵点的角色 <b>投资，深度参与经营</b></span></div>
+          <div class="d-stats">
+            <div><b class="num">1,200+</b><span>AI 产线自制剧集</span></div>
+            <div><b class="num">5,000+</b><span>真人译制剧版权</span></div>
+            <div><b class="num">30 亿+</b><span>全球累计播放</span></div>
+            <div><b class="num">97</b><span>自营账号，覆盖 10 个市场</span></div>
+          </div>
+          <h3 class="d-h">三套自研系统</h3>
+          <ul class="d-points">
+            <li><b>天书：剧本线。</b>从爆款参考到可拍剧本，选题、大纲、分集、对白、审核端到端自动化，人只做抽检。</li>
+            <li><b>Eagles：成片生成。</b>不绑定单一底模，自研选镜模型把单镜头可用率提到 95% 以上，人脸、光线、口型不漂移。</li>
+            <li><b>天工：一键剪辑。</b>节奏、配乐、字幕、转场由系统完成，一集一键出片。</li>
+            <li><b>效率：</b>一部剧 1 个人 1 天，直接制作成本约 500 美元；人工介入低于 5%。</li>
+          </ul>
+          <h3 class="d-h">作品与产线</h3>
+          <div class="gal">
+            <figure class="g2"><img src="assets/ls-poster-1.webp" width="320" height="426" alt="" loading="lazy"><figcaption>Reborn at Six, I Made My Mother the Richest · TikTok</figcaption></figure>
+            <figure class="g2"><img src="assets/ls-poster-2.webp" width="320" height="426" alt="" loading="lazy"><figcaption>Reborn at 17, Crowned a King · TikTok</figcaption></figure>
+            <figure class="g2"><img src="assets/ls-poster-3.webp" width="320" height="426" alt="" loading="lazy"><figcaption>Reborn as the Bride of Death · TikTok</figcaption></figure>
+            <figure class="g3"><img src="assets/ls-yt-1.webp" width="868" height="490" alt="" loading="lazy"><figcaption>I Woke Up in a Dragon Palace · YouTube 长片</figcaption></figure>
+            <figure class="g3"><img src="assets/ls-yt-2.webp" width="868" height="490" alt="" loading="lazy"><figcaption>Pregnant by the Wrong Brother · YouTube 长片</figcaption></figure>
+            <figure class="g4"><img src="assets/ls-backend-cast.webp" width="1400" height="817" alt="" loading="lazy"><figcaption>产线后台：角色资产一次锁定，全剧复用</figcaption></figure>
+            <figure class="g2"><img src="assets/ls-backend-sets.webp" width="836" height="388" alt="" loading="lazy"><figcaption>场景资产库</figcaption></figure>
+          </div>
+          <h3 class="d-h">公开报道</h3>
+          <ul class="press">
+            <li><a href="https://www.baijing.cn/article/57349" target="_blank" rel="noopener"><span>红海内卷、平台收紧？当内容工厂失效，AI 漫剧出海怎么赚钱？</span><small>白鲸出海 · 2026.11.11 ↗</small></a></li>
+            <li><a href="https://www.huxiu.com/article/4863851.html" target="_blank" rel="noopener"><span>30 分钟产出一部海外本土剧，揭秘“单人剧组”的 AI 短剧出海新生态</span><small>虎嗅 · 2026.06.02 ↗</small></a></li>
+            <li><a href="https://m.thepaper.cn/newsDetail_forward_32735440" target="_blank" rel="noopener"><span>专访 Lucky SHORT 创始人邓先耀：短剧出海没有想象中赚钱</span><small>澎湃新闻 · 2026.03.11 ↗</small></a></li>
+          </ul>
+          <p class="d-note">数据来自 Lucky SHORT 公司介绍（2026 年 11 月）及上述公开报道。</p>
+        </template>
+      </article>
+
+      <!-- ===== 未知探索 ===== -->
+      <article tabindex="0" role="button" class="co reveal" data-id="explorex" data-kind="inv" style="--d:60ms">
+        <div class="co-cover"><img src="assets/wz-ui-graph.webp" width="789" height="427" alt="" loading="lazy" decoding="async" style="object-position:center"></div>
+        <div class="co-body">
+          <div class="co-top"><img class="co-logo" src="assets/wz-logo.webp" width="700" height="207" alt="未知探索 ExploreX"><span class="co-kind inv">投资</span></div>
+          <p class="co-one">面向考试院与高校的 AI 命题系统和国产化大模型平台</p>
+          <p class="co-meta">教育 · 北京 / 郑州</p>
+        </div>
+        <template>
+          <img class="d-logo" src="assets/wz-logo.webp" width="700" height="207" alt="未知探索 ExploreX">
+          <h2 class="d-title">未知探索 ExploreX</h2>
+          <p class="d-lead">专注人工智能赋能教育，2025 年 6 月成立。核心产品 AI 命题系统已应用于北京、天津、河南的高考场景，同时为高校建设统一的大模型服务入口。</p>
+          <div class="d-facts"><span>方向 <b>AI 教育 / 考试评价</b></span><span>总部 <b>北京，研发中心郑州</b></span><span>喵点的角色 <b>投资，深度参与经营</b></span></div>
+          <h3 class="d-h">做什么</h3>
+          <ul class="d-points">
+            <li><b>AI 辅助命题平台：</b>命题材料检索、依据溯源、试题生成与智能质检，覆盖高考、艺考、专升本、自学考试。</li>
+            <li><b>高校大模型统一入口：</b>多模型统一调用，身份、权限、Token 配额统一管理，调用全程审计。</li>
+            <li><b>全栈国产化：</b>昇腾、鲲鹏算力加国产大模型，私有化部署，数据不出院校。</li>
+            <li><b>生态与认证：</b>华为认证 ISV 合作伙伴，获 2025 年度华为行业先锋奖、年度优秀解决方案奖；软通动力战略合作伙伴；超聚变认证 ISV/IHV 合作伙伴。</li>
+          </ul>
+          <h3 class="d-h">产品界面</h3>
+          <div class="gal">
+            <figure class="g4"><img src="assets/wz-ui-mingti.webp" width="786" height="470" alt="" loading="lazy"><figcaption>AI 命题系统：材料检索与试题生成</figcaption></figure>
+            <figure class="g2"><img src="assets/wz-ui-music.webp" width="704" height="371" alt="" loading="lazy"><figcaption>艺考乐理试题生成</figcaption></figure>
+            <figure class="g3"><img src="assets/wz-ui-graph.webp" width="789" height="427" alt="" loading="lazy"><figcaption>命题知识图谱</figcaption></figure>
+            <figure class="g3"><img src="assets/wz-cert-huawei.webp" width="900" height="579" alt="" loading="lazy"><figcaption>华为认证解决方案开发伙伴（ISV/IHV）</figcaption></figure>
+            <figure class="g2"><img src="assets/wz-cert-xfusion.webp" width="900" height="638" alt="" loading="lazy"><figcaption>超聚变认证级解决方案合作伙伴</figcaption></figure>
+            <figure class="g2"><img src="assets/wz-cert-kunpeng.webp" width="700" height="1008" alt="" loading="lazy"><figcaption>华为鲲鹏原生开发认证</figcaption></figure>
+            <figure class="g2"><img src="assets/wz-cert-kunlun.webp" width="700" height="1072" alt="" loading="lazy"><figcaption>昆仑国产生态技术认证</figcaption></figure>
+          </div>
+          <h3 class="d-h">合作伙伴与客户</h3>
+          <div class="logos">
+            <img src="assets/wz-partner-huawei.png" alt="华为" loading="lazy">
+            <img src="assets/wz-partner-isoftstone.png" alt="软通动力" loading="lazy">
+            <img src="assets/wz-partner-xfusion.png" alt="超聚变" loading="lazy">
+            <img src="assets/wz-partner-bjks.png" alt="北京教育考试院" loading="lazy">
+            <img src="assets/wz-partner-hnks.png" alt="河南省教育考试院" loading="lazy">
+            <img src="assets/wz-partner-henu.png" alt="河南大学" loading="lazy">
+          </div>
+          <!-- TODO：未知探索公众号 / 软通动力联合文章的链接拿到后，在这里加 <ul class="press">，格式同 Lucky SHORT -->
+          <p class="d-note">资料来自未知探索企业介绍手册（2026 年 8 月）与《华为 & 未知探索 考试院命题解决方案》。</p>
+        </template>
+      </article>
+
+      <!-- ===== Emotional Byte AI ===== -->
+      <article tabindex="0" role="button" class="co reveal" data-id="emotional" data-kind="inv" style="--d:120ms">
+        <div class="co-cover"><img src="assets/lumina-feed.webp" width="1400" height="875" alt="" loading="lazy" decoding="async"></div>
+        <div class="co-body">
+          <div class="co-top"><span class="co-name">Emotional Byte AI</span><span class="co-kind inv">投资</span></div>
+          <p class="co-one">以角色为中心的 AI 内容平台 Lumina</p>
+          <p class="co-meta">情感社交 · 海外</p>
+        </div>
+        <template>
+          <h2 class="d-title">Emotional Byte AI</h2>
+          <p class="d-lead">做以角色为中心的 AI 内容平台。用户先创建角色，图片、动图、小说、短剧都围绕角色生成，互相喂养，沉淀成可以持续经营的 IP。</p>
+          <div class="d-facts"><span>方向 <b>AI 角色内容 / 多模态生成</b></span><span>市场 <b>海外</b></span><span>喵点的角色 <b>投资，深度参与经营</b></span></div>
+          <h3 class="d-h">做什么</h3>
+          <ul class="d-points">
+            <li><b>Lumina：</b>角色 UGC 平台，Studio 负责生产，Me 沉淀关系，Feed 负责流通。</li>
+            <li><b>Token123：</b>面向海外内容生产者的视频生成算力服务。</li>
+            <li><b>自研模型：</b>对话、语音、生图、视频四层能力，角色形象与人设跨内容保持一致。</li>
+            <li><b>用户：</b>覆盖近 150 个国家，支持 7 种语言。</li>
+          </ul>
+          <h3 class="d-h">产品界面</h3>
+          <div class="gal">
+            <figure class="g3"><img src="assets/lumina-feed.webp" width="1400" height="875" alt="" loading="lazy"><figcaption>Lumina 内容流</figcaption></figure>
+            <figure class="g3"><img src="assets/lumina-chat.webp" width="1400" height="875" alt="" loading="lazy"><figcaption>角色主页与对话</figcaption></figure>
+          </div>
+        </template>
+      </article>
+
+      <!-- ===== 问素 ===== -->
+      <article tabindex="0" role="button" class="co reveal" data-id="wensu" data-kind="inc">
+        <div class="co-cover"><img src="assets/wensu-panorama.webp" width="1800" height="1272" alt="" loading="lazy" decoding="async" style="object-position:top left"></div>
+        <div class="co-body">
+          <div class="co-top"><span class="co-name">问素 WENSU</span><span class="co-kind">孵化</span></div>
+          <p class="co-one">专业中医 AI，连接问诊与长期健康服务</p>
+          <p class="co-meta">健康 · 北京 · 内测中</p>
+        </div>
+        <template>
+          <h2 class="d-title">问素 WENSU</h2>
+          <p class="d-lead">给出有依据的中医建议和能执行的调理方案；需要诊疗时由执业医师接诊，必要时衔接线下。由喵点科技发起孵化，目前内测中。</p>
+          <div class="d-facts"><span>方向 <b>AI 健康 / 中医</b></span><span>阶段 <b>内测</b></span><span>喵点的角色 <b>发起孵化</b></span></div>
+          <h3 class="d-h">做什么</h3>
+          <ul class="d-points">
+            <li><b>中医知识库：</b>覆盖常见病种与主流流派，每条建议讲清依据、差异与适用条件。</li>
+            <li><b>长期健康陪伴：</b>记住个人情况，给出可执行的健康计划，并定期复盘。</li>
+            <li><b>医师连续服务：</b>AI 整理资料，执业医师接诊与复诊，持续跟进变化。</li>
+            <li><b>安全边界：</b>识别风险信号即提示就医；诊疗只在获准范围内、由医师实际开展。</li>
+          </ul>
+          <h3 class="d-h">产品全景</h3>
+          <div class="gal">
+            <figure class="g6"><img src="assets/wensu-panorama.webp" width="1800" height="1272" alt="问素产品全景图" loading="lazy"><figcaption>问素产品全景图 V6（2026.10）</figcaption></figure>
+          </div>
+        </template>
+      </article>
+
+      <!-- ===== 毛毛医（实验室） ===== -->
+      <article tabindex="0" role="button" class="co reveal" data-id="maomaoyi" data-kind="lab" style="--d:60ms">
+        <div class="co-cover type" aria-hidden="true">毛毛医</div>
+        <div class="co-body">
+          <div class="co-top"><span class="co-name">毛毛医</span><span class="co-kind">实验室</span></div>
+          <p class="co-one">宠物健康问诊 AI，红黄绿三级分诊</p>
+          <p class="co-meta">宠物健康 · 原型</p>
+        </div>
+        <template>
+          <h2 class="d-title">毛毛医</h2>
+          <p class="d-lead">宠物健康问诊 AI 原型。核心是红黄绿三级分诊：先分清楚哪些情况可以在家观察，哪些需要尽快就医，哪些必须立刻急诊。</p>
+          <div class="d-facts"><span>方向 <b>宠物健康</b></span><span>阶段 <b>实验室原型</b></span></div>
+          <ul class="d-points">
+            <li><b>分诊优先：</b>先判断紧急程度，再给护理建议。</li>
+            <li><b>检索增强：</b>回答基于兽医知识库检索，而不是让模型自由发挥。</li>
+          </ul>
+        </template>
+      </article>
+
+      <!-- ===== 人脉雷达（实验室） ===== -->
+      <article tabindex="0" role="button" class="co reveal" data-id="renmai" data-kind="lab" style="--d:120ms">
+        <div class="co-cover type alt" aria-hidden="true">人脉雷达</div>
+        <div class="co-body">
+          <div class="co-top"><span class="co-name">人脉雷达</span><span class="co-kind">实验室</span></div>
+          <p class="co-one">语音驱动的 AI 人脉管理</p>
+          <p class="co-meta">效率工具 · 原型</p>
+        </div>
+        <template>
+          <h2 class="d-title">人脉雷达</h2>
+          <p class="d-lead">语音驱动的 AI 人脉管理原型。说一段话就能记下一个人，系统按多层匹配规则提示什么时候该联系谁、可以介绍给谁。</p>
+          <div class="d-facts"><span>方向 <b>效率工具</b></span><span>阶段 <b>实验室原型</b></span></div>
+          <ul class="d-points">
+            <li><b>语音录入：</b>见面后说一段话，自动整理成结构化人物档案。</li>
+            <li><b>多层匹配：</b>按行业、需求、关系强度等维度推荐连接。</li>
+          </ul>
+        </template>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ 动态 ============ -->
+  <section id="news" class="sec wrap" style="padding-top:0">
+    <h2 class="sec-h reveal">动态</h2>
+
+    <div class="press-grid">
+      <a class="pc big reveal" href="https://www.baijing.cn/article/57349" target="_blank" rel="noopener">
+        <div>
+          <div class="pc-img"><img src="assets/ls-yt-1.webp" width="868" height="490" alt="" loading="lazy"></div>
+          <div class="pc-src"><span><b>Lucky SHORT</b> · 白鲸出海</span><span>2026.11.11</span></div>
+          <h3 style="margin-top:10px">红海内卷、平台收紧？当内容工厂失效，AI 漫剧出海怎么赚钱？</h3>
+          <p style="margin-top:10px">内容工厂模式失效之后，AI 短剧出海需要的是发行体系，而不只是产量。</p>
+        </div>
+        <span class="pc-go">阅读原文 ↗</span>
+      </a>
+      <a class="pc reveal" href="https://www.huxiu.com/article/4863851.html" target="_blank" rel="noopener" style="--d:80ms">
+        <div class="pc-src"><span><b>Lucky SHORT</b> · 虎嗅</span><span>2026.06.02</span></div>
+        <h3>30 分钟产出一部海外本土剧，平均抽卡 1.1 次，揭秘“单人剧组”的 AI 短剧出海新生态</h3>
+        <span class="pc-go">阅读原文 ↗</span>
+      </a>
+      <a class="pc reveal" href="https://m.thepaper.cn/newsDetail_forward_32735440" target="_blank" rel="noopener" style="--d:160ms">
+        <div class="pc-src"><span><b>Lucky SHORT</b> · 澎湃新闻</span><span>2026.03.11</span></div>
+        <h3>专访 Lucky SHORT 创始人邓先耀：短剧出海没有想象中赚钱</h3>
+        <span class="pc-go">阅读原文 ↗</span>
+      </a>
+    </div>
+
+    <!-- 里程碑：有原文链接的条目写成 <a href="...">，没有的保持纯文字 -->
+    <div class="tl">
+      <div class="reveal">
+        <h3>里程碑</h3>
+        <p>Portfolio 公司的关键进展。</p>
+      </div>
+      <div class="reveal" style="--d:80ms">
+        <div class="tl-year">
+          <div class="tl-y num">2026</div>
+          <ul class="tl-list">
+            <li><time>11 月</time><span class="tl-co">Lucky SHORT</span>单月海外投放规模突破 100 万美元</li>
+            <li><time>11 月</time><span class="tl-co">Lucky SHORT</span><a href="https://www.baijing.cn/article/57349" target="_blank" rel="noopener">CEO 邓先耀在 GTC2026 AI 漫剧沙龙分享出海经验</a></li>
+            <li><time>10 月</time><span class="tl-co">问素</span>产品方案定型：AI 问诊加执业医师连续服务</li>
+            <li><time>10 月</time><span class="tl-co">Emotional</span>Token123 上线，面向海外内容生产者提供视频生成算力</li>
+            <li><time>08 月</time><span class="tl-co">Emotional</span>角色内容平台 Lumina 上线</li>
+            <li><time>06 月</time><span class="tl-co">Lucky SHORT</span><a href="https://www.huxiu.com/article/4863851.html" target="_blank" rel="noopener">“单人剧组”AI 产线获虎嗅报道</a></li>
+            <li><time>03 月</time><span class="tl-co">Lucky SHORT</span><a href="https://m.thepaper.cn/newsDetail_forward_32735440" target="_blank" rel="noopener">全面转向 AI 本土剧，创始人接受澎湃新闻专访</a></li>
+            <li><time>02 月</time><span class="tl-co">未知探索</span>专升本命题辅助系统研发并投入应用</li>
+            <li><time>01 月</time><span class="tl-co">未知探索</span>与清华大学软件学院超图计算团队达成合作</li>
+          </ul>
+        </div>
+        <div class="tl-year">
+          <div class="tl-y num">2025</div>
+          <ul class="tl-list">
+            <li><time>11 月</time><span class="tl-co">未知探索</span>获华为认证解决方案开发伙伴（ISV/IHV）</li>
+            <li><time>09 月</time><span class="tl-co">未知探索</span>AI 命题辅助应用于艺术类省统考</li>
+            <li><time>07 月</time><span class="tl-co">未知探索</span>通过华为鲲鹏原生开发认证</li>
+            <li><time>06 月</time><span class="tl-co">未知探索</span>公司成立</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 关于 ============ -->
+  <section id="about" class="sec wrap" style="padding-top:0">
+    <div class="about">
+      <div class="reveal">
+        <h2 class="sec-h">关于喵点科技</h2>
+        <div class="about-bio" style="margin-top:22px">
+          <p>喵点科技是一家 AI 实验室。我们先在实验室把本地算力、智能体和内容流水线亲手搭起来，再带着这些能力进入 Portfolio 公司，承担财务、经营和产品的一线工作。</p>
+          <p>我们判断一个方向值不值得做，只问三件事：谁付钱，产能能不能复制，单位经济是不是正的。</p>
+        </div>
+      </div>
+      <ul class="cv reveal" style="--d:90ms">
+        <li><em>形态</em><span>AI 实验室 + 投资孵化</span></li>
+        <li><em>方向</em><span>内容生产、教育、健康、角色交互</span></li>
+        <li><em>Portfolio</em><span>投资 3 家：Lucky SHORT、未知探索、Emotional Byte AI<br>孵化 1 家：问素<br>实验室原型 2 个：毛毛医、人脉雷达</span></li>
+        <li><em>参与方式</em><span>投资之外深度参与经营，承担财务、经营与产品的一线工作</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 联系 ============ -->
+  <section id="contact" class="contact">
+    <div class="wrap contact-in">
+      <div class="reveal">
+        <h2>联系我们</h2>
+        <p>内容合作、发行与承制、投资与孵化，或者想聊一条 AI 业务线到底怎么跑通，都可以直接写信。</p>
+      </div>
+      <!-- TODO: 换成域名邮箱后改这里（href 和文字两处） -->
+      <a class="mailto reveal" href="mailto:weinongyu@gmail.com">weinongyu@gmail.com ↗</a>
+    </div>
+    <div class="wrap foot">
+      <span>© 2026 喵点科技 Miaodian Tech</span>
+      <span>miaodot.com</span>
+    </div>
+  </section>
+
+</main>
+
+<!-- 公司详情弹层：内容取自各卡片里的 <template> -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-name">
+  <div class="sheet-bar"><strong id="sheet-name">Portfolio</strong><button class="x" type="button" data-close>关闭</button></div>
+  <div class="sheet-in" id="sheet-body"></div>
+</dialog>
+
+<script>
+(function () {
+  var sheet = document.getElementById('sheet');
+  var body = document.getElementById('sheet-body');
+  var nameEl = document.getElementById('sheet-name');
+
+  function openCo(id, push) {
+    var card = document.querySelector('.co[data-id="' + id + '"]');
+    if (!card) return;
+    var tpl = card.querySelector('template');
+    body.innerHTML = '';
+    body.appendChild(tpl.content.cloneNode(true));
+    var t = body.querySelector('.d-title');
+    nameEl.textContent = t ? t.textContent : 'Portfolio';
+    if (typeof sheet.showModal === 'function') { if (!sheet.open) sheet.showModal(); }
+    else { sheet.setAttribute('open', ''); }
+    sheet.scrollTop = 0;
+    if (push !== false) history.replaceState(null, '', '#co=' + id);
+  }
+  function closeCo() {
+    if (sheet.open) sheet.close();
+  }
+  sheet.addEventListener('close', function () {
+    if (location.hash.indexOf('#co=') === 0) history.replaceState(null, '', '#portfolio');
+  });
+  sheet.addEventListener('click', function (e) {
+    if (e.target === sheet || e.target.closest('[data-close]')) closeCo();
+  });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-open]');
+    if (t) { e.preventDefault(); openCo(t.getAttribute('data-open')); return; }
+    var c = e.target.closest('.co');
+    if (c) openCo(c.getAttribute('data-id'));
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var c = e.target.closest && e.target.closest('.co');
+    if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCo(c.getAttribute('data-id')); }
+  });
+
+  // 分享链接：miaodot.com/#co=luckyshort 直接打开对应公司
+  var m = location.hash.match(/^#co=([\w-]+)/);
+  if (m) setTimeout(function () { openCo(m[1], false); }, 50);
+
+  // 筛选
+  var btns = document.querySelectorAll('.filters button');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('.co').forEach(function (c) {
+        c.hidden = !(f === 'all' || c.getAttribute('data-kind') === f);
+      });
+    });
+  });
+
+  // 入场动画：默认全部可见，只有支持 IO 且用户未要求减少动态时才接管
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-anim');
+  var items = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+  items.forEach(function (el) { io.observe(el); });
+  setTimeout(function () { items.forEach(function (el) { el.classList.add('in'); }); }, 2500);
+})();
+</script>
+</body>
+</html>
